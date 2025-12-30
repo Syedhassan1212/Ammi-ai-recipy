@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ammi AI Dinner Assistant</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <div class="container">
+        <header>
+            <h1>👩‍🍳 Ammi AI Dinner Assistant</h1>
+            <p>Your smart kitchen companion</p>
+        </header>
+
+        <main>
+            <!-- Dashboard Stats -->
+            <div id="dashboard-stats" class="stats-row">
+                <div class="stat-card">
+                    <h3>🍽️ Meals This Week</h3>
+                    <p id="stat-meals">0</p>
+                </div>
+                <div class="stat-card">
+                    <h3>🗑️ Waste Risk</h3>
+                    <p id="stat-waste">0%</p>
+                </div>
+                <div class="stat-card">
+                    <h3>🥕 Pantry Count</h3>
+                    <p id="stat-count">0</p>
+                </div>
+            </div>
+
+            <!-- Ingredients Section -->
+            <section id="ingredients-section" class="card">
+                <h2>🥕 Pantry Ingredients</h2>
+                <div class="input-form">
+                    <div class="form-row">
+                        <input type="text" id="ing-name" placeholder="Item Name (e.g. Tomato)">
+                        <input type="text" id="ing-qty" placeholder="Quantity (e.g. 500g)">
+                        <input type="text" id="ing-expiry" placeholder="Expiry Date" onfocus="(this.type='date')"
+                            onblur="(this.type= this.value ? 'date' : 'text')">
+                    </div>
+                    <div class="form-row">
+                        <input type="number" id="ing-pro" placeholder="Prot (g)" style="flex: 0.5;">
+                        <input type="number" id="ing-carb" placeholder="Carbs (g)" style="flex: 0.5;">
+                        <input type="number" id="ing-fat" placeholder="Fat (g)" style="flex: 0.5;">
+                        <button onclick="addIngredient()">Add Item</button>
+                    </div>
+                </div>
+
+                <div class="controls-bar">
+                    <div class="filter-bar">
+                        <button id="filter-all" class="filter-btn active" onclick="setFilter('all')">All</button>
+                        <button id="filter-expiring" class="filter-btn" onclick="setFilter('expiring')">🚨
+                            Expiring</button>
+                    </div>
+                    <input type="text" id="search-input" placeholder="🔍 Search ingredients..."
+                        onkeyup="handleSearch(this.value)">
+                </div>
+
+                <div class="table-container">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Name</th>
+                                <th>Qty</th>
+                                <th>Expiry</th>
+                                <th>Action</th>
+                            </tr>
+                        </thead>
+                        <tbody id="ingredients-list">
+                            <!-- Items will be loaded here -->
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+
+            <!-- Suggestions Section -->
+            <section id="suggestions-section" class="card highlight-card">
+                <div class="section-header">
+                    <h2>✨ AI Dinner Suggestions</h2>
+                </div>
+                <div style="margin-bottom: 15px;">
+                    <input type="text" id="custom-request"
+                        placeholder="Any special requests? (e.g. Spicy, High Protein, under 30min)"
+                        style="width: 100%; box-sizing: border-box;">
+                </div>
+                <div class="section-header">
+                    <button class="primary-btn" onclick="getSuggestions()">Ask Ammi What to Cook</button>
+                </div>
+                <div id="loading" class="hidden">Thinking... 🍲</div>
+                <div id="suggestions-list" class="suggestions-grid">
+                    <!-- AI suggestions will appear here -->
+                </div>
+            </section>
+
+            <!-- Meal History Section -->
+            <section id="history-section" class="card">
+                <h2>📅 Recent Meals</h2>
+                <div class="input-group">
+                    <input type="text" id="meal-name" placeholder="What did you cook today?">
+                    <button onclick="addMeal()">Log Meal</button>
+                </div>
+                <ul id="history-list" class="history-list">
+                    <!-- History items will be loaded here -->
+                </ul>
+            </section>
+        </main>
+    </div>
+    <script src="script.js"></script>
+</body>
+
+</html>
