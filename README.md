@@ -1,4 +1,4 @@
-# AI-Powered Kitchen Assistant
+no# AI-Powered Kitchen Assistant
 
 A smart kitchen assistant that helps manage your pantry, track meals, reduce food waste, and suggest AI-powered recipes.
 
@@ -61,7 +61,7 @@ A smart kitchen assistant that helps manage your pantry, track meals, reduce foo
 - **Frontend:** HTML, CSS, JavaScript  
 - **Backend:** Node.js, Express , Mongoose
 - **Database:** MongoDB  
-- **AI Integration:** Google Gemini 1.5 Flash  
+- **AI Integration:** Google Gemini 2.5 Flash  
 
 ---
 
